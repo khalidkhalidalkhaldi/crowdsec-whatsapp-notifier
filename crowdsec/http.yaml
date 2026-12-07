@@ -1,0 +1,22 @@
+# CrowdSec HTTP notification -> crowdsec-whatsapp-notifier
+# Put this file at /etc/crowdsec/notifications/http.yaml and reload CrowdSec.
+# The `format` below emits exactly the JSON the notifier expects.
+
+type: http
+name: whatsapp_http          # must match the name used in profiles.yaml
+log_level: info
+
+# Group alerts so a burst becomes one POST. Tune to taste.
+group_wait: 10s
+group_threshold: 10
+max_retry: 2
+timeout: 10s
+
+format: |
+  { "alerts": [ {{range $i, $a := .}}{{if $i}},{{end}}{"scenario":{{$a.Scenario|toJson}},"ip":{{(index $a.Decisions 0).Value|toJson}},"country":{{$a.Source.Cn|toJson}},"as_name":{{$a.Source.AsName|toJson}},"events_count":{{$a.EventsCount}}}{{end}} ] }
+
+url: http://whatsapp-notifier:8787/crowdsec   # or http://127.0.0.1:8787/crowdsec
+method: POST
+headers:
+  Content-Type: application/json
+  X-Webhook-Token: change-me-to-a-long-random-secret   # must equal WEBHOOK_TOKEN

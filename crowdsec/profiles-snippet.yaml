@@ -1,0 +1,14 @@
+# Add the notification to /etc/crowdsec/profiles.yaml so CrowdSec actually calls
+# it. Append `whatsapp_http` to the notifications list of the profile you want to
+# be alerted on (usually the default one). Example of the default profile:
+
+name: default_ip_remediation
+#debug: true
+filters:
+ - Alert.Remediation == true && Alert.GetScope() == "Ip"
+decisions:
+ - type: ban
+   duration: 4h
+notifications:
+ - whatsapp_http          # <-- add this line
+on_success: break

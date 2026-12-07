@@ -1,0 +1,12 @@
+# Run the notifier beside CrowdSec. Keep it on a private network; do not publish
+# port 8787 to the internet. If CrowdSec runs in Docker too, put both on the same
+# network and let CrowdSec reach http://whatsapp-notifier:8787/crowdsec .
+services:
+  whatsapp-notifier:
+    build: .
+    image: crowdsec-whatsapp-notifier
+    restart: unless-stopped
+    env_file: .env
+    # Bind to localhost only. Remove or change if CrowdSec reaches it by service name.
+    ports:
+      - "127.0.0.1:8787:8787"
