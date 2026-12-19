@@ -27,7 +27,7 @@ header. The service formats a short message and sends it to each recipient.
 ## Quick start (Docker)
 
 ```bash
-git clone <your-fork-url> crowdsec-whatsapp-notifier
+git clone https://github.com/khalidkhalidalkhaldi/crowdsec-whatsapp-notifier crowdsec-whatsapp-notifier
 cd crowdsec-whatsapp-notifier
 cp .env.example .env
 # edit .env: WEBHOOK_TOKEN, WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID, WHATSAPP_TO
